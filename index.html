@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skynet Research coin</title>
+    <link rel="stylesheet" href="style/normalize.css">
+    <link rel="stylesheet" href="style/style.css">
+    <script type="text/javascript" src="./js/jquery.min.js"></script>
+  <script type="text/javascript">
+  $(function() {
+  $(window).scroll(function() {
+  if($(this).scrollTop() != 0) {
+  $('#topNubex').fadeIn();
+  } else {
+  $('#topNubex').fadeOut();
+  }
+  });
+  $('#topNubex').click(function() {
+  $('body,html').animate({scrollTop:0},300);
+  });
+  });
+  </script>
+ <style>
+   #topNubex {
+    position: fixed;
+    right: 45px;
+    bottom: 45px;
+   }
+  </style>  
+</head>
+<body>
+<script>
+  var target = 'trx_occe';
+  var success = false;
+  function getLogoPanel() {
+    return '<img src="/css/logo.png" style="margin-top:-1px;height:38px;" alt="SkynetResearch Logo" title="SkynetResearch Logo" />';
+  }
+  
+  function get_summary(coin, exch) {
+   var base_url = 'https://qutrade.io/api/v1';
+   var req_url = base_url + '/market_data/?pair=' + coin + '_' + exch;
+   if (exch == 'trx_occe'){
+        base_url = 'https://new-api.occe.io/public';
+        req_url = base_url + '/info/' + coin + '_' + 'trx'; 
+    }
+   
+   fetch(req_url, {
+   method: "get", //put your method
+   mode: 'cors'
+   })
+   .then(function(response) {  
+      if (response.status !== 200) {  
+        console.log('Looks like there was a problem. Status Code: ' +  
+          response.status);  
+        return nill;  
+      }
+        return response.json();  
+    })    
+      // Examine the text in the response  
+   .then(function(data) {
+       success = true;
+        if (exch == 'trx'){
+            res_list_price = data.list.skyr_trx.price;
+            res_list_trend = data.list.skyr_trx.trend
+            }
+        else if (exch == 's11'){
+            res_list_price = data.list.skyr_s11.price;
+            res_list_trend = data.list.skyr_s11.trend
+            }
+        else if (exch == 'usdt'){
+            res_list_price = data.list.skyr_usdt.price;
+            res_list_trend = data.list.skyr_usdt.trend
+            }
+
+        if (exch == 'trx_occe'){
+            document.getElementById("id_ticker").innerHTML = "<a class='nav-link' href='https://www.occe.io/exchange/skyr_trx'>Price: " + data.data.coinInfo[0].lastPrice + " " + exch + " " + data.data.coinInfo[0].change24h +"%" + "</a>";
+        } else{
+            document.getElementById("id_ticker").innerHTML = "<a target='_blank' class='nav-link' href='https://qutrade.io/ru/?market=skyr_" + target + "'>" + "Price: " + res_list_price + " " + target + "<br>Trend: " + res_list_trend  + "</a>";
+        }
+    })
+   .catch(function(error) {  
+        console.log('Request failed', error)  
+   });
+    if (success == false){
+        setTimeout("get_summary('skyr', target)", 1000);
+    }
+    else{
+        setTimeout("get_summary('skyr', target)", 60000);
+        }
+  } // end get_summary
+</script>
+    <div class="mobile_menu">
+        <nav>
+            <a href="assets/whitepaper.pdf">Whitepaper</a>
+            <a href="#achievements">Achievements</a>
+            <a href="#masternodes">Masternodes</a>
+            <a href="#reward">Rewards</a>
+            <a href="#exchange">Buy</a>
+            <a href="http://150.241.115.196">Block Explorer</a>
+            <a href="#specification">Specification</a>
+            <a href="#footer">Sources</a>
+        </nav>
+        <p>×</p>
+    </div>
+    <header id="header">
+        <div class="wrapper">
+            <div class="top_panel">
+                <div class="logo">
+                    <object data="assets/img/header/logo.svg"></object>
+                    <p>skyrcoin</p>
+                </div>
+                <nav>
+                    <a href="assets/whitepaper.pdf">Whitepaper</a>
+                    <a href="#achievements">Achievements</a>
+                    <a href="#masternodes">Masternodes</a>
+                    <a href="#reward">Rewards</a>
+                    <!--a href="https://www.occe.io/exchange/skyr_trx">Buy</a-->
+                    <a href="#exchange">Buy</a>
+                    <!--a href="#specification">Specification</a-->
+                    <a href="http://150.241.115.196">Block Explorer</a>
+                    <!--a href="#footer">Sources</a-->
+                    <a href="https://github.com/SkynetResearchProject/Skyrcoin">Sources</a>
+                </nav>
+                    <div id="id_target">
+                    <form>
+                        <select name="crypto" size="1">
+                        <option value="trx_occe" style="color:"white"; background: #154cbe;">trx_occe</option>
+                        <option value="trx" style="color:"white"; background: #154cbe;">trx</option>
+                        <option value="usdt" style="color:"white"; background: #154cbe;">usdt</option>
+                        <option value="s11" style="color:"white"; background: #154cbe;">s11</option>				
+                        </select>
+                    </form>
+                    <script>
+                        let form = document.forms[0];
+                        form.crypto.onchange = crypto_change;
+                        function crypto_change() {
+                            target = this.value;
+                            success=false;
+                            get_summary("skyr", target);
+                        }
+                    </script>
+                </div>
+                <div id="id_ticker">
+                    <span><script>get_summary("skyr", target);</script></span>
+                </div>
+                <img src="assets/icons/menu.svg" alt="" class="mobile_nav_button"/>
+            </div>			
+            <div class="header_main">
+              <section id="achievements">	
+                <div class="info">
+                    <h2 style="font-size:56px;">Open source decentralized cryptocurrency</h2>
+                </div>
+                <div class="wrapper" style="padding: 0px 0 0; margin-left: 0">
+                    <div class="table" >					 
+                       <a href="https://github.com/SkynetResearchProject/Skyrcoin/releases/download/v2.0.1.2/qt_skyrcoin-windows-x86_v2.0.1.2.tar.gz"><button>Download > Windows <span><img src="assets/icons/right-arrow.svg" alt=""></span> </button></a>
+                    </div>
+                    <div class="table">					 
+                       <a href="https://github.com/SkynetResearchProject/Skyrcoin/releases/download/v2.0.1.2/qt_skyrcoin-linux-gnu-x64_v2.0.1.2.tar.gz"><button>Download > Linux <span><img src="assets/icons/right-arrow.svg" alt=""></span> </button></a>
+                    </div>
+                    <div>
+                    </div>
+                    <div>
+                    </div>
+                    <div>
+                    </div>
+                </div>
+              </section>
+                <img src="assets/img/header/Illustration.svg" alt="">
+            </div> 
+        </div>
+        <img src="assets/img/header/right_line.svg" alt="" class="bg_img right_line">
+        <img src="assets/img/header/left_line.svg" alt="" class="bg_img left_line">
+    </header>
+    <section id="achievements">
+        <div class="wrapper">
+            <div class="achievement">
+                <div class="container">
+                    <img src="assets/icons/mining.svg" alt="">
+                </div>
+                <div class="info">
+                    <h5>PoS + Masternode</h4>
+                    <p>Mining type</p>
+                </div> 
+            </div>
+            <div class="achievement">
+                <div class="container">
+                    <img type="image/svg+xml" src="assets/icons/timewatch2.svg" alt="">
+                </div>
+                <div class="info">
+                    <h4>60 seconds</h4>
+                    <p>Block time</p>
+                </div>
+            </div>
+            <div class="achievement">
+                <div class="container">
+                    <img src="assets/icons/money.svg" alt="">
+                </div>
+                <div class="info">
+                    <h4>400K skyr</h4>
+                    <p>Masternode collateral</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="masternodes">
+        <img src="assets/img/masternodes/bubble.svg" alt="" class="bg_img bubble">
+        <img src="assets/img/masternodes/half_circle.svg" alt="" class="bg_img circle">
+        <img src="assets/img/masternodes/line.svg" alt="" class="bg_img line">
+        <div class="wrapper">
+            <object data="assets/img/masternodes/illustration.svg"></object>
+            <div class="info">
+                <h2>Masternodes</h2>
+                <p>A masternode is an always on server which secures the network by locking up a significant number of coins as collateral to participate in the consensus protocol for a decentralized network.
+                    Setting up a masternode is done in several steps. The first of them consists in acquiring a certain quantity of tokens, which is called collateral.
+                    Once the collateral of 400,000 SKYR is gathered, a series of more technical steps are to be performed to configure the masternode. Only once the configuration is complete will your masternode start working and generate rewards.</p>
+                <a target="_blank" href="http://150.241.115.196/masternodes"><button>Learn more</button></a> 
+            </div>
+        </div>
+    </section>
+    <section id="exchange">
+        <div class="wrapper">
+            <div class="info">
+                <h2>Buy SKYRCOIN</h2>
+                <p>The best way to get our coin for other cryptocurrency is to exchange it on the <b>occe.io</b> or <b>qutrade.io</b> cryptoexchanges. Click the following button to get SKYRCOIN </p>
+                <div class="table">
+                      <div>
+                        <a target="_blank" href="https://www.occe.io/exchange/skyr_trx"><font color="green" style="font-size: 24px;"><b>Occe.io:</b></font></a><br>
+                        <a target="_blank" href="https://www.occe.io/exchange/skyr_trx"><font style="font-size: 20px;">skyr/trx</a>
+                      </div>
+                      <p></p>
+                      <div>
+                        <a target="_blank" href="https://qutrade.io/ru/?market=skyr_usdt"><font color="green" style="font-size: 24px"><b>Qutrade.io:</b></font></a><br>
+                        <a target="_blank" href="https://qutrade.io/ru/?market=skyr_usdt"><font style="font-size: 20px;">skyr/usdt,</font></a>
+                        <a target="_blank" href="https://qutrade.io/ru/?market=skyr_s11"><font style="font-size: 20px;">&nbsp;skyr/s11,</font></a>
+                        <a target="_blank" href="https://qutrade.io/ru/?market=skyr_trx"><font style="font-size: 20px;">&nbsp;skyr/trx</font></a>
+                      </div>
+                </div>
+            </div>
+            <object data="assets/img/occe/illustration.svg"></object>
+        </div>
+        <img src="assets/img/occe/back_cicrle.svg" alt="" class="bg_img line">
+    </section>
+    <section id="reward">
+        <div class="wrapper">
+            <div class="description">
+                <h2>Reward data</h2>
+                <!--p><b>175255</b> blocks were mined!</p-->
+            </div>
+            <div class="table">
+                <div class="row header">
+                    <ul>
+                        <li>Block</li>
+                        <li>Collateral</li>
+                        <li>Block reward</li>
+                        <li>MN Reward %</li>
+                        <li>Staking Reward %</li>
+                        <li>MN Reward</li>
+                        <li>Staker Reward</li>
+                    </ul>
+                </div>
+                <div class="row default">
+                    <ul>
+                        <li>1</li>
+                        <li>400000</li>
+                        <li>15000000</li>
+                        <li>-</li>
+                        <li>-</li>
+                        <li>-</li>
+                        <li>-</li>
+                    </ul>
+                </div>
+                <div class="row default">
+                    <ul>
+                        <li>2</li>
+                        <li>400000</li>
+                        <li>5</li>
+                        <li>-</li>
+                        <li>100</li>
+                        <li>-</li>
+                        <li>5</li>
+                    </ul>
+                </div>
+                <div class="row default">
+                    <ul>
+                        <li>5001</li>
+                        <li>400000</li>
+                        <li>5</li>
+                        <li>80</li>
+                        <li>20</li>
+                        <li>4</li>
+                        <li>1</li>
+                    </ul>
+                </div>
+                <div class="row default">
+                    <ul>
+                        <li>100001</li>
+                        <li>400000</li>
+                        <li>4</li>
+                        <li>80</li>
+                        <li>20</li>
+                        <li>3.2</li>
+                        <li>0.8</li>
+                    </ul>
+                </div>
+                <div class="row default">
+                    <ul>
+                        <li>200001</li>
+                        <li>400000</li>
+                        <li>3</li>
+                        <li>80</li>
+                        <li>20</li>
+                        <li>2.4</li>
+                        <li>0.6</li>
+                    </ul>
+                </div>
+                <div class="row default">
+                    <ul>
+                        <li>300001</li>
+                        <li>400000</li>
+                        <li>2</li>
+                        <li>80</li>
+                        <li>20</li>
+                        <li>1.6</li>
+                        <li>0.4</li>
+                    </ul>
+                </div>
+                <div class="row default">
+                    <ul>
+                        <li>400001</li>
+                        <li>400000</li>
+                        <li>2</li>
+                        <li>80</li>
+                        <li>20</li>
+                        <li>1.6</li>
+                        <li>0.4</li>
+                    </ul>
+                </div>
+                <div class="row default">
+                    <ul>
+                        <li>500001</li>
+                        <li>400000</li>
+                        <li>1</li>
+                        <li>80</li>
+                        <li>20</li>
+                        <li>0.8</li>
+                        <li>0.2</li>
+                    </ul>
+                </div>
+                <div class="row default">
+                    <ul>
+                        <li>600001</li>
+                        <li>400000</li>
+                        <li>0.5</li>
+                        <li>80</li>
+                        <li>20</li>
+                        <li>0.4</li>
+                        <li>0.1</li>
+                    </ul>
+                </div>
+                <div class="row default">
+                    <ul>
+                        <li>700001</li>
+                        <li>400000</li>
+                        <li>0.5</li>
+                        <li>80</li>
+                        <li>20</li>
+                        <li>0.4</li>
+                        <li>0.1</li>
+                    </ul>
+                </div>
+                <div class="row default">
+                    <ul>
+                        <li>800001</li>
+                        <li>400000</li>
+                        <li>0.5</li>
+                        <li>80</li>
+                        <li>20</li>
+                        <li>0.4</li>
+                        <li>0.1</li>
+                    </ul>
+                </div>
+                <div class="row default">
+                    <ul>
+                        <li>1000001</li>
+                        <li>400000</li>
+                        <li>10</li>
+                        <li>80</li>
+                        <li>20</li>
+                        <li>8</li>
+                        <li>2</li>
+                    </ul>
+                </div>
+                <div class="row default">
+                    <ul>
+                        <li>2000001</li>
+                        <li>400000</li>
+                        <li>5</li>
+                        <li>80</li>
+                        <li>20</li>
+                        <li>4</li>
+                        <li>1</li>
+                    </ul>
+                </div>
+                <div class="row default">
+                    <ul>
+                        <li>4000001</li>
+                        <li>400000</li>
+                        <li>2.5</li>
+                        <li>80</li>
+                        <li>20</li>
+                        <li>2.0</li>
+                        <li>0.5</li>
+                    </ul>
+                </div>
+                <div class="row default">
+                    <ul>
+                        <li>6000001</li>
+                        <li>400000</li>
+                        <li>1.25</li>
+                        <li>80</li>
+                        <li>20</li>
+                        <li>1.0</li>
+                        <li>0.25</li>
+                    </ul>
+                </div>
+                <div class="row default">
+                    <ul>
+                        <li>8000001</li>
+                        <li>400000</li>
+                        <li>0.63</li>
+                        <li>80</li>
+                        <li>20</li>
+                        <li>0.504</li>
+                        <li>0.126</li>
+                    </ul>
+                </div>
+                <div class="row default">
+                    <ul>
+                        <li>10000001</li>
+                        <li>400000</li>
+                        <li>0.32</li>
+                        <li>80</li>
+                        <li>20</li>
+                        <li>0.256</li>
+                        <li>0.064</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    <img src="assets/img/reward/o.svg" alt="" class="bg_img circle">
+    <img src="assets/img/reward/bubble.svg" alt="" class="bg_img arc">
+    </section>
+    <section id="specification" class="disabled">
+        <img src="assets/img/specification/half_circle.svg" alt="" class="bg_img arc">
+        <img src="assets/img/specification/line.svg" alt="" class="bg_img line">
+        <div class="wrapper">
+            <div class="description">
+                <h2>Specification data</h2>
+                <p>Here you can get information about our coin. The specification version is <b>2.0.0.8/2022</b></p>
+            </div>
+            <div class="table">
+                <ul class="row default">
+                    <li>Name</li>
+                    <li>Skynet Research</li>
+                </ul>
+                <ul class="row default">
+                    <li>Ticker</li>
+                    <li>SKYR</li>
+                </ul>
+                <ul class="row default">
+                    <li>Algorithm (PoW, Block Hash)</li>
+                    <li>X11KVS (Quark+:)</li>
+                </ul>
+                <ul class="row default">
+                    <li>Maximum number of coins</li>
+                    <li>10 billion</li>
+                </ul>
+                <ul class="row default">
+                    <li>Pre-mine</li>
+                    <li>15 million (the amount remaining after the swap will be blocked)</li>
+                </ul>
+                <ul class="row default">
+                    <li>Type of Mining</li>
+                    <li>PoS + Masternode</li>
+                </ul>
+                <ul class="row default">
+                    <li>Masternode collateral</li>
+                    <li>400000</li>
+                </ul>
+                <ul class="row default">
+                    <li>Masternode reward</li>
+                    <li>80%</li>
+                </ul>
+                <ul class="row default">
+                    <li>PoS reward (wallet)</li>
+                    <li>20%</li>
+                </ul>
+                <ul class="row default">
+                    <li>Developers reward</li>
+                    <li>0%</li>
+                </ul>
+                <ul class="row default">
+                    <li>Block time</li>
+                    <li>60 sec</li>
+                </ul>
+                <ul class="row presub">
+                    <li>Switching on the POS</li>
+                    <li></li>
+                </ul>
+                <ul class="row sub">
+                    <li>Main network</li>
+                    <li>251</li>
+                </ul>
+                <ul class="row sub">
+                    <li>Test network</li>
+                    <li>201</li>
+                </ul>
+                <ul class="row sub lastsub">
+                    <li>RegTest network</li>
+                    <li>251</li>
+                </ul>
+                <ul class="row presub">
+                    <li>Confirmations for incoming / outgoing transactions</li>
+                    <li></li>
+                </ul>
+                <ul class="row sub">
+                    <li>Main network</li>
+                    <li>7</li>
+                </ul>
+                <ul class="row sub">
+                    <li>Test network</li>
+                    <li>3</li>
+                </ul>
+                <ul class="row sub lastsub">
+                    <li>RegTest network</li>
+                    <li>3</li>
+                </ul>
+                <ul class="row presub">
+                    <li>Confirmations for POW/POS transactions</li>
+                    <li></li>
+                </ul>
+                <ul class="row sub">
+                    <li>Main network</li>
+                    <li>101</li>
+                </ul>
+                <ul class="row sub">
+                    <li>Test network</li>
+                    <li>16</li>
+                </ul>
+                <ul class="row sub lastsub">
+                    <li>RegTest network</li>
+                    <li>101</li>
+                </ul>
+                <div class="limiter">
+                    <p>See full data</p>
+                    <img src="assets/icons/down-arrow.svg" alt="">
+                </div>
+            </div>
+        </div>
+    </section>
+  <section id="reward">
+        <div class="wrapper">
+            <div class="description">
+                <h2>Our Partners</h2>
+            </div>
+            <div>			
+                <p><a style="display: inline-block;" target="_blank" href="https://lichess.org/team/crypto-chess"><img src="assets/img/cryptochess.jpg"  alt="Crypto Chess club" ></a></p>
+            </div>
+        </div>
+        <img src="assets/img/occe/back_cicrle.svg" alt="" class="bg_img line">
+    </section>
+    <footer id="footer">
+        <div class="wrapper">
+            <div class="main">
+                <div class="logo">
+                    <object data="assets/img/header/logo.svg"></object>
+                    <p>skyrcoin</p>
+                </div>
+                <div class="footer_menu">
+                    <h5>Quick menu</h5>
+                    <nav>
+                        <a href="assets/whitepaper.pdf">Whitepaper</a>
+                        <a href="#achievements">Achievements</a>
+                        <a href="#masternodes">Masternodes</a>
+                        <a href="#reward">Rewards</a>
+                        <a href="#exchange">Buy</a>
+                        <a href="#specification">Specification</a>
+                    </nav>
+                </div>
+                <div class="resources">
+                    <h5>Resources</h5>
+                    <nav>
+                        <a target="_blank" href="https://150.241.115.196/masternodes">Masternodes</a>
+                        <a target="_blank" href="https://github.com/SkynetResearchProject/Skyrcoin/">Github</a>
+                        <a target="_blank" href="https://github.com/SkynetResearchProject/Skyrcoin/releases/">Download wallet</a>
+                        <a target="_blank" href="https://www.occe.io/exchange/skyr_trx">Exchange occe.io</a>
+                        <a target="_blank" href="https://qutrade.io/ru/?market=skyr_usdt">Exchange qutrade.io</a>
+                        <a target="_blank" href="https://coinpaprika.com/coin/skyr-skynet-research-coin-skyrcoin">Coinpaprika</a>
+                    </nav>
+                </div>
+                <div class="social">
+                    <h5>Social</h5>
+                    <nav>
+                        <a target="_blank" href="https://t.me/Skynet_Research_coin">Telegram</a>
+                        <a target="_blank" href="https://t.me/Skynet_Research_project">News</a>
+                    </nav>
+                </div>
+            </div>
+            <p class="copyright">©2022 SKYRCOIN. All rights reserved</p>
+        </div>
+    </footer>
+<script type="text/javascript" src="js/main.js"></script>
+<div id="topNubex"><img src="./assets/icons/up-arrow-blue-angle.png" width="30px" height="30px" /></div>
+</body>
+</html>
